@@ -1,0 +1,79 @@
+erDiagram
+    USERS {
+        int id PK
+        string uuid
+        string name
+        string email
+    }
+    CITIES {
+        int id PK
+        string name
+        string country
+        float latitude
+        float longitude
+    }
+    SPOTCATEGORIES {
+        int id PK
+        string name
+        string icon
+    }
+    SPOTS {
+        int id PK
+        string uuid
+        string name
+        string description
+        int cityId FK
+        int categoryId FK
+    }
+    LOCATIONS {
+        int id PK
+        int spotId FK
+        float latitude
+        float longitude
+        float accuracy
+    }
+    PHOTOS {
+        int id PK
+        int spotId FK
+        string path
+        bool compressed
+    }
+    VISITS {
+        int id PK
+        int spotId FK
+        int userId FK
+        datetime visitedAt
+    }
+    NOTES {
+        int id PK
+        int spotId FK
+        int userId FK
+        string content
+    }
+    FAVORITES {
+        int id PK
+        int userId FK
+        int spotId FK
+    }
+    TAGS {
+        int id PK
+        string name
+    }
+    SPOTTAGS {
+        int id PK
+        int spotId FK
+        int tagId FK
+    }
+
+    USERS ||--o{ VISITS : "has"
+    USERS ||--o{ NOTES : "writes"
+    USERS ||--o{ FAVORITES : "favorites"
+    CITIES ||--o{ SPOTS : "contains"
+    SPOTCATEGORIES ||--o{ SPOTS : "categorizes"
+    SPOTS ||--o{ LOCATIONS : "has"
+    SPOTS ||--o{ PHOTOS : "has"
+    SPOTS ||--o{ VISITS : "has"
+    SPOTS ||--o{ NOTES : "has"
+    SPOTS ||--o{ FAVORITES : "is_favorited"
+    SPOTS ||--o{ SPOTTAGS : "tagged"
+    TAGS ||--o{ SPOTTAGS : "maps"

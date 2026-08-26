@@ -1,0 +1,88 @@
+import '../../domain/entities/place.dart';
+import '../../core/constants/app_constants.dart';
+import '../database/database_helper.dart';
+import '../models/place_model.dart';
+
+class PlaceRepository {
+  final DatabaseHelper _dbHelper = DatabaseHelper.instance;
+
+  Future<List<Place>> getAllPlaces() async {
+    final db = await _dbHelper.database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      AppConstants.placesTable,
+      orderBy: 'created_at DESC',
+    );
+
+    return List.generate(maps.length, (i) {
+      return PlaceModel.fromMap(maps[i]).toEntity();
+    });
+  }
+
+  Future<Place?> getPlaceById(int id) async {
+    final db = await _dbHelper.database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      AppConstants.placesTable,
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+
+    if (maps.isNotEmpty) {
+      return PlaceModel.fromMap(maps.first).toEntity();
+    }
+    return null;
+  }
+
+  Future<int> insertPlace(Place place) async {
+    final db = await _dbHelper.database;
+    final placeModel = PlaceModel(
+      userId: place.userId,
+      title: place.title,
+      description: place.description,
+      latitude: place.latitude,
+      longitude: place.longitude,
+      imagePath: place.imagePath,
+      category: place.category,
+      rating: place.rating,
+      createdAt: place.createdAt,
+      updatedAt: place.updatedAt,
+    );
+    return await db.insert(
+      AppConstants.placesTable,
+      placeModel.toMap(),
+    );
+  }
+
+  Future<int> updatePlace(Place place) async {
+    final db = await _dbHelper.database;
+    final placeModel = PlaceModel(
+      id: place.id,
+      userId: place.userId,
+      title: place.title,
+      description: place.description,
+      latitude: place.latitude,
+      longitude: place.longitude,
+      imagePath: place.imagePath,
+      category: place.category,
+      rating: place.rating,
+      createdAt: place.createdAt,
+      updatedAt: place.updatedAt,
+    );
+    return await db.update(
+      AppConstants.placesTable,
+      placeModel.toMap(),
+      where: 'id = ?',
+      whereArgs: [place.id],
+    );
+  }
+
+  Future<int> deletePlace(int id) async {
+    final db = await _dbHelper.database;
+    return await db.delete(
+      AppConstants.placesTable,
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+}
+
+

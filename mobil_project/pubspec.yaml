@@ -1,0 +1,31 @@
+name: mobil_project
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.2.0
+  go_router: ^7.3.0
+  google_maps_flutter: ^2.4.4
+  geolocator: ^9.0.2
+  image_picker: ^1.1.0
+  permission_handler: ^10.4.0
+  path_provider: ^2.0.15
+  flutter_image_compress: ^1.1.1
+  drift: ^2.13.0
+  sqlite3_flutter_libs: ^0.5.12
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.4.6
+  drift_dev: ^2.13.0
+
+flutter:
+  uses-material-design: true
